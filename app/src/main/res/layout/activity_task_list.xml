@@ -24,6 +24,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:progress="40" />
+    <Button
+        android:id="@+id/btnAgregar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Agregar estudiante"
+        android:layout_marginTop="8dp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewTasks"

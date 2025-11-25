@@ -11,7 +11,19 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TaskMaster">
+        <activity
+            android:name=".EditarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ListarActivity"
+            android:exported="false" />
         <activity android:name=".TaskListActivity" />
+        <activity
+            android:name=".AgregarActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
