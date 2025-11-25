@@ -1,12 +1,11 @@
 package com.example.taskmaster;
 
 public class Task {
-    private int id;              // <- CODIGO en la BD
-    private String title;        // <- NOMBRE
-    private String description;  // <- DESCRIPCION
+    private int id;
+    private String title;
+    private String description;
     private boolean completed;
 
-    // Constructor que usaremos con datos desde la BD
     public Task(int id, String title, String description) {
         this.id = id;
         this.title = title;
@@ -14,7 +13,6 @@ public class Task {
         this.completed = false;
     }
 
-    // Constructor antiguo, por si lo usas en otra parte
     public Task(String title, String description) {
         this(-1, title, description);
     }
