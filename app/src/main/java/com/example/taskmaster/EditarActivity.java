@@ -8,43 +8,67 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+
 public class EditarActivity extends AppCompatActivity {
 
     private TextView txtCodigoEditar;
     private EditText edtNombreEditar, edtDescripcionEditar;
     private Button btnGuardarCambios;
-    private DBHelper dbHelper;
-    private int codigo;
+    private FirebaseFirestore db;
+    private String codigo;   // ID del documento en Firestore
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editar);
 
-        dbHelper = new DBHelper(this);
+        db = FirebaseFirestore.getInstance();
 
         txtCodigoEditar = findViewById(R.id.txtCodigoEditar);
         edtNombreEditar = findViewById(R.id.edtNombreEditar);
         edtDescripcionEditar = findViewById(R.id.edtDescripcionEditar);
         btnGuardarCambios = findViewById(R.id.btnGuardarCambios);
 
-        codigo = getIntent().getIntExtra("CODIGO", -1);
-        if (codigo == -1) {
+        // ID del documento que viene desde VerActivity
+        codigo = getIntent().getStringExtra("CODIGO");
+        if (codigo == null || codigo.isEmpty()) {
             Toast.makeText(this, "Código no válido", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        Task task = dbHelper.getEstudianteById(codigo);
-        if (task == null) {
-            Toast.makeText(this, "Registro no encontrado", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
+        // Cargar datos actuales desde Firestore
+        db.collection("estudiantes")
+                .document(codigo)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (!documentSnapshot.exists()) {
+                        Toast.makeText(
+                                EditarActivity.this,
+                                "Registro no encontrado",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                        finish();
+                        return;
+                    }
 
-        txtCodigoEditar.setText("Código: " + task.getId());
-        edtNombreEditar.setText(task.getTitle());
-        edtDescripcionEditar.setText(task.getDescription());
+                    Task task = documentSnapshot.toObject(Task.class);
+                    if (task != null) {
+                        task.setId(documentSnapshot.getId());
+                        txtCodigoEditar.setText("Código: " + task.getId());
+                        edtNombreEditar.setText(task.getTitle());
+                        edtDescripcionEditar.setText(task.getDescription());
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(
+                            EditarActivity.this,
+                            "Error al cargar: " + e.getMessage(),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    finish();
+                });
 
         btnGuardarCambios.setOnClickListener(v -> guardarCambios());
     }
@@ -58,13 +82,26 @@ public class EditarActivity extends AppCompatActivity {
             return;
         }
 
-        int filas = dbHelper.updateEstudiante(codigo, nombre, descripcion);
-
-        if (filas > 0) {
-            Toast.makeText(this, "Registro actualizado", Toast.LENGTH_SHORT).show();
-            finish(); // volvemos a VerActivity
-        } else {
-            Toast.makeText(this, "Error al actualizar", Toast.LENGTH_SHORT).show();
-        }
+        db.collection("estudiantes")
+                .document(codigo)
+                .update(
+                        "title", nombre,
+                        "description", descripcion
+                )
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(
+                            EditarActivity.this,
+                            "Registro actualizado",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                    finish();  // vuelve a VerActivity
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(
+                            EditarActivity.this,
+                            "Error al actualizar: " + e.getMessage(),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
     }
 }

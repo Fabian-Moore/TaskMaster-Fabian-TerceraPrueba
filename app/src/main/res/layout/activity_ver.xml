@@ -9,10 +9,10 @@
         android:id="@+id/txtTituloVer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingBottom="16dp"
         android:text="Detalle del estudiante"
         android:textSize="20sp"
-        android:textStyle="bold"
-        android:paddingBottom="16dp" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtCodigo"
@@ -24,28 +24,28 @@
         android:id="@+id/txtNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Nombre:"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="8dp"
+        android:text="Nombre:" />
 
     <TextView
         android:id="@+id/txtDescripcion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Descripción:"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="8dp"
+        android:text="Descripción:" />
 
     <Button
         android:id="@+id/btnEditar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Editar"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="16dp"
+        android:text="Editar" />
 
     <Button
         android:id="@+id/btnEliminar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Eliminar"
-        android:layout_marginTop="8dp" />
+        android:layout_marginTop="8dp"
+        android:text="Eliminar" />
 
 </LinearLayout>
